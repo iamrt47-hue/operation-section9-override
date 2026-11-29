@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: serano-readonly-role
+  namespace: serano-cloud
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: serano-readonly-binding
+  namespace: serano-cloud
+subjects:
+- kind: ServiceAccount
+  name: laughingman-sa
+  namespace: serano-cloud
+roleRef:
+  kind: Role
+  name: serano-readonly-role
+  apiGroup: rbac.authorization.k8s.io
